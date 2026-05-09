@@ -102,9 +102,11 @@ task uvma_obi_memory_storage_slv_seq_c::do_response(ref uvma_obi_memory_mon_trn_
             //   }
             //})
             `uvm_create(_req)
+            _req.orig_trn        = mon_req;
+            add_r_fields(mon_req, _req); 	     
             //if (_req.randomize()) begin
                _req.access_type    = UVMA_OBI_MEMORY_ACCESS_READ;
-               _req.err            = error;
+               _req.err           |= error;
                //_req.gnt_latency    = 1;
                //_req.hold_duration  = 1'               
                foreach (_req.rdata[ii]) begin
@@ -129,9 +131,11 @@ task uvma_obi_memory_storage_slv_seq_c::do_response(ref uvma_obi_memory_mon_trn_
             //   }
             //})
             `uvm_create(_req)
+            _req.orig_trn        = mon_req;
+            add_r_fields(mon_req, _req); 	     
             //if (_req.randomize()) begin
                _req.access_type    = UVMA_OBI_MEMORY_ACCESS_READ;
-               _req.err            = error;
+               _req.err           |= error;
                _req.rdata          = 0;
                //_req.gnt_latency    = 1;               
                //_req.hold_duration  = 1;               
@@ -162,8 +166,10 @@ task uvma_obi_memory_storage_slv_seq_c::do_response(ref uvma_obi_memory_mon_trn_
          //   _req.tail_length    == 1;
          //})
          `uvm_create(_req)
+         _req.orig_trn       = mon_req;
+         add_r_fields(mon_req, _req);
          _req.access_type    = UVMA_OBI_MEMORY_ACCESS_WRITE;
-         _req.err            = error;
+         _req.err           |= error;
          //_req.gnt_latency    = 1;         
          //_req.hold_duration  = 1;         
          `uvm_send(_req)
