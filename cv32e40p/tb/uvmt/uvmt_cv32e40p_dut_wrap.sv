@@ -88,6 +88,25 @@ module uvmt_cv32e40p_dut_wrap
     logic [31:0]                  irq;
     logic                         irq_ack;
     logic [ 4:0]                  irq_id;
+    logic                         pulp_clock_en;
+    logic [ 2:0]                  elw_sleep_cnt;
+
+    always_ff @(posedge clknrst_if.clk or negedge clknrst_if.reset_n) begin
+      if (!clknrst_if.reset_n) begin
+        elw_sleep_cnt <= 3'd0;
+        pulp_clock_en <= 1'b1;
+      end else if (core_status_if.core_busy) begin
+        if (elw_sleep_cnt == 3'd4) begin
+          pulp_clock_en <= 1'b1;
+        end else begin
+          elw_sleep_cnt <= elw_sleep_cnt + 3'd1;
+          pulp_clock_en <= 1'b0;
+        end
+      end else begin
+        elw_sleep_cnt <= 3'd0;
+        pulp_clock_en <= 1'b1;
+      end
+    end
 
     logic                         debug_req_vp;
     logic                         debug_req_uvma;
@@ -151,7 +170,7 @@ module uvmt_cv32e40p_dut_wrap
          .clk_i                  ( clknrst_if.clk                 ),
          .rst_ni                 ( clknrst_if.reset_n             ),
 
-         .pulp_clock_en_i        ( '0),//core_cntrl_if.pulp_clock_en    ),
+         .pulp_clock_en_i        ( pulp_clock_en                  ),
          .scan_cg_en_i           ( core_cntrl_if.scan_cg_en       ),
 
          .boot_addr_i            ( core_cntrl_if.boot_addr        ),
