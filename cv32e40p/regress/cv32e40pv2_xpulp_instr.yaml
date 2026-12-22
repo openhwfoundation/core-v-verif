@@ -98,6 +98,13 @@ tests:
     cmd: make test COREV=YES TEST=pulp_hardware_loop_interrupt_test CFG_PLUSARGS="+UVM_TIMEOUT=1000000"
     num: 1
 
+  pulp_hardware_loop_elw_test:
+    build: uvmt_cv32e40p_pulp_cluster
+    description: pulp_hardware_loop_elw_test directed test
+    dir: cv32e40p/sim/uvmt
+    cmd: make test COREV=YES TEST=pulp_hardware_loop_elw_test CFG=pulp_cluster CFG_PLUSARGS="+UVM_TIMEOUT=1000000"
+    num: 1
+
   custom_opcode_illegal_test:
     build: uvmt_cv32e40p
     description: custom_opcode_illegal_test directed test, for illegal instructions inside custom-[0-3] opcodes
