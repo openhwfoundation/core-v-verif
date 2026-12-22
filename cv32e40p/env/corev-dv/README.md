@@ -133,6 +133,8 @@ Adds register definitions for MIE and MIP
 
 Description:<br>
 CSR definitions used for generating the csr test, see file header for details on usage.
+**Note**: the reset value of MISA assumes that the top-level instantiation parameter
+          values are FPU = 1, ZFINX = 0 and COREV_PULP = 1.
 
 --------------------------------------------------------------------------------
 #### cv32e40p\_C\_LUI\_instr
