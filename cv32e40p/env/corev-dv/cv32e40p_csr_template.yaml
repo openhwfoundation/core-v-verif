@@ -35,7 +35,8 @@
 # Assumptions:
 #       1. Configuration core input mtvec_addr_i == 32'h0000_0000
 #       2. Configuration core input hart_id_i == 32'h0000_0000
-#       3. Core RTL parameters set as per User Manual defaults.
+#       3. Core RTL parameters set as per User Manual defaults for v1.8.3
+#          of the CV32E40P.
 ################################################################################
 #- csr: CSR_NAME
 #  description: >
@@ -277,6 +278,8 @@
       reset_val: 0
       msb: 0
       lsb: 0
+# Note: misa reset_val assumes the v1.8.3 default parameterization:
+#       FPU = 1, ZFINX = 0, COREV_PULP = 1
 - csr: misa
   description: >
     Machine ISA Register
